@@ -1,0 +1,40 @@
+[
+  {
+    "id": "example-choice",
+    "kind": "choice",
+    "title": "Which color for the button?",
+    "text": "An example. Your answer goes into a file that your agent reads.",
+    "answers": ["Blue", "Green", "You choose"],
+    "note": "Notes, if you want"
+  },
+  {
+    "id": "example-link",
+    "kind": "link",
+    "title": "Read one short page",
+    "text": "Open it, come back here, press Done.",
+    "button": "Open the page",
+    "url": "https://example.com/"
+  },
+  {
+    "id": "example-say",
+    "kind": "say",
+    "title": "Move the dentist appointment",
+    "text": "An example. You don't have to call anybody.",
+    "steps": [
+      {
+        "title": "Step 1 of 2",
+        "lines": ["Call and say:", "\"Hello, I would like to move my appointment to next week.\"", "Wait.", "\"Any morning is fine.\""],
+        "hint": "If they ask for a reason: \"Work.\"",
+        "next": "I called, next step"
+      },
+      {
+        "title": "Step 2 of 2",
+        "lines": ["See you next week. Thank you!"],
+        "copy": "See you next week. Thank you!",
+        "hint": "Send them this as a text message.",
+        "next": "Sent"
+      }
+    ],
+    "ask": "Which day and time?"
+  }
+]

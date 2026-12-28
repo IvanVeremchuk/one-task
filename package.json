@@ -1,0 +1,10 @@
+{
+  "name": "one-task",
+  "version": "0.1.0",
+  "description": "Your AI agent puts what waits on you into one file. You see one card at a time.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.11" },
+  "scripts": { "start": "node server.mjs", "test": "node --test test.mjs" }
+}

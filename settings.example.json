@@ -1,0 +1,6 @@
+{
+  "port": 4620,
+  "folder": "my-tasks",
+  "run": false,
+  "runMinutes": 5
+}

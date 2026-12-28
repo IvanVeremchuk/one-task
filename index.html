@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>One task</title>
+<link rel="icon" href="data:,">
+<style nonce="__NONCE__">
+:root { --bg: #eef1f3; --ink: #18232d; --soft: #56646f; --line: #c6ced4; --lift: #fbfcfc; --main: #18232d; --on-main: #fff; --good: #1c7a4c; --ease: cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-color-scheme: dark) { :root { --bg: #10171d; --ink: #e9eef1; --soft: #9aa8b2; --line: #33414c; --lift: #19232b; --main: #e9eef1; --on-main: #10171d; --good: #6fcf9a; } }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; background: var(--bg); color: var(--ink); font: 500 18px/1.5 "Avenir Next", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+main { width: min(100%, 640px); margin: auto; padding: 40px 24px 24px; }
+h1 { font-size: clamp(29px, 5.2vw, 44px); line-height: 1.15; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; outline: none; }
+p { text-wrap: pretty; overflow-wrap: anywhere; }
+.text { margin-top: 12px; font-size: 20px; color: var(--soft); }
+.work { margin-top: 32px; display: grid; gap: 14px; }
+.small { font-size: 16px; color: var(--soft); }
+.site { margin-top: -4px; text-align: center; }
+button, a { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; text-decoration: none; }
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 10px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--lift); transition: transform .14s ease-out, border-color .14s, background-color .2s, color .2s; }
+.btn:active { transform: scale(.98); }
+.btn.big, .btn.lead { background: var(--main); color: var(--on-main); border-color: var(--main); }
+.btn.big { min-height: 74px; font-size: 22px; font-weight: 600; border-radius: 18px; }
+.btn:disabled { opacity: .45; cursor: default; transform: none; }
+@media (hover: hover) { .btn:not(:disabled, .big, .lead):hover { border-color: var(--soft); } .link:hover { color: var(--ink); } }
+:focus-visible { outline: 3px solid var(--soft); outline-offset: 3px; }
+h1:focus-visible { outline: none; }
+#all, .back { margin-left: -4px; }
+.row { display: grid; gap: 10px; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+.after { margin-top: 36px; }
+.link { color: var(--soft); font-size: 16px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; padding: 8px 4px; border-radius: 6px; }
+input { font: inherit; font-size: 18px; width: 100%; min-height: 54px; padding: 10px 16px; color: var(--ink); background: var(--lift); border: 1.5px solid var(--line); border-radius: 14px; }
+input::placeholder { color: var(--soft); opacity: 1; }
+.lines { display: grid; gap: 8px; }
+.lines .say { font-size: 23px; line-height: 1.35; font-weight: 600; white-space: pre-wrap; }
+.lines .do { color: var(--soft); }
+.steps { font-weight: 600; }
+.back { justify-self: start; }
+details { font-size: 15px; color: var(--soft); }
+summary { cursor: pointer; padding: 6px 0; width: fit-content; }
+pre { margin-top: 6px; padding: 14px 16px; border-radius: 12px; background: var(--lift); border: 1.5px solid var(--line); font: 13px/1.55 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow-y: auto; }
+.result { font-size: 24px; font-weight: 600; }
+.result.good { color: var(--good); }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 35%; border-radius: 3px; background: var(--ink); animation: go 1.8s ease-in-out infinite alternate; }
+@keyframes go { from { transform: translateX(0); } to { transform: translateX(186%); } }
+footer { width: min(100%, 640px); margin: 0 auto; padding: 8px 24px max(20px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; min-height: 64px; font-size: 16px; color: var(--soft); }
+dialog { width: min(calc(100% - 32px), 560px); max-height: 80dvh; margin: auto auto 24px; padding: 12px; border: 1.5px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--ink); transform-origin: 25% 100%; }
+dialog[open] { animation: grow .22s var(--ease); }
+dialog::backdrop { background: rgb(8 14 19 / .45); }
+@keyframes grow { from { opacity: 0; transform: scale(.94) translateY(12px); } }
+dialog button { display: block; width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px; min-height: 52px; }
+@media (hover: hover) { dialog button:hover { background: var(--lift); } }
+dialog .close { color: var(--soft); text-align: center; }
+@media (max-width: 480px) { main { padding: 28px 20px 16px; } footer { padding-inline: 20px; } .after { margin-top: 28px; } .after .btn { padding-inline: 6px; } .four { --n: 2 !important; } .long { --n: 1 !important; } }
+@media (prefers-reduced-motion: reduce) { *, ::backdrop { animation: none !important; transition: none !important; } .bar i { width: 100%; opacity: .4; } }
+</style>
+</head>
+<body>
+<main id="card"></main>
+<footer>
+  <div><button class="link" id="all" type="button">see all</button></div>
+  <div><span id="saved" role="status"></span> <button class="link" id="undo" type="button">Undo</button></div>
+</footer>
+<dialog id="list" aria-label="All open tasks"></dialog>
+<script nonce="__NONCE__">
+'use strict';
+const TOKEN = '__TOKEN__', TEXT_MAX = 2000;
+const $ = id => document.getElementById(id), card = $('card');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let S = null, shown = null, shownId, busy = false, calmUntil = 0, hard = false, opened = false, trouble = '', lost = 0;
+
+// every text goes in as text, never as HTML
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) if (k === 'class') e.className = v; else if (k.startsWith('aria-')) e.setAttribute(k, v); else e[k] = v;
+  e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e;
+}
+// a press counts only when the card has stood still for a moment: the second half of a double click never hits the next card
+const press = (label, cls, fn, more = {}) => el('button', { type: 'button', class: cls, textContent: label, onclick: e => { if (!busy && performance.now() > calmUntil) fn(e); }, ...more });
+const out = (label, url, cls, fn) => el('a', { class: cls, href: url, target: '_blank', rel: 'noopener noreferrer', textContent: label, onclick: fn });
+
+// what somebody typed survives a reload
+const draftKey = f => `one-task-${S.task.id}-${f}`;
+const draft = f => { try { return localStorage.getItem(draftKey(f)) || ''; } catch { return ''; } };
+const keep = (f, v) => { try { v ? localStorage.setItem(draftKey(f), v) : localStorage.removeItem(draftKey(f)); } catch {} };
+const field = (f, label, enter) => el('input', { type: 'text', id: 'f-' + f, maxLength: TEXT_MAX, value: draft(f), placeholder: label, 'aria-label': label, autocomplete: 'off',
+  oninput: e => keep(f, e.target.value), onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && !e.repeat && enter && !busy && performance.now() > calmUntil) enter(); } });
+const site = url => new URL(url).host;                                 // the real address, also when the label or the link tries to look like another one
+const typed = f => ($('f-' + f)?.value ?? draft(f)).trim();
+// a draft stays after saving, so that Undo brings the text back; it goes when the next save takes the place of that Undo
+function tidy(action, id) {
+  try {
+    const old = localStorage.getItem('one-task-saved');
+    if (action === 'undo') return localStorage.removeItem('one-task-saved');
+    if (!['done', 'answer', 'failed', 'hard', 'later'].includes(action)) return;
+    if (old && old !== id) for (const f of ['ask', 'note', 'hard']) localStorage.removeItem(`one-task-${old}-${f}`);
+    if (action === 'later') localStorage.removeItem('one-task-saved'); else localStorage.setItem('one-task-saved', id);
+  } catch {}
+}
+
+async function call(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Token': TOKEN }, body: JSON.stringify(body) } : { headers: { 'X-Token': TOKEN } });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 403 && j.error === 'token') {                       // the server was started again: take the new page, once
+    let last = 0; try { last = +sessionStorage.getItem('one-task-reload') || 0; sessionStorage.setItem('one-task-reload', Date.now()); } catch {}
+    if (Date.now() - last > 10000) location.reload();
+  }
+  if (!r.ok) throw Object.assign(new Error(j.error || 'no'), { status: r.status });
+  return j;
+}
+async function act(action, more = {}, back = false) {
+  if (busy) return; busy = true; trouble = '';
+  const t = S.task, id = t?.id;
+  try {
+    const next = await call('/api/act', { action, ...(t ? { id, v: t.v } : {}), ...more });
+    tidy(action, id);
+    hard = false; if (action !== 'step') opened = false;
+    await show(next, back, action !== 'step');
+  } catch (e) { await failed(e); }
+  busy = false;
+}
+async function failed(e) {
+  if (e.status === 409) { try { await show(await call('/api/state')); return; } catch {} }      // changed in another tab or by the agent: show how it is now
+  trouble = 'That was not saved. Press again.'; await show(S, false, false, true);
+}
+
+function build() {
+  const t = S.task, r = S.run;
+  if (!t) return [el('h1', { tabIndex: -1, textContent: 'Nothing waits for you.' })];
+  const work = el('div', { class: 'work' }), add = (...x) => work.append(...x.filter(Boolean));
+  const running = t.kind === 'run' && r?.status === 'running', byHand = t.kind === 'run' && !r && S.can !== 'yes';
+
+  if (t.kind === 'link') add(out(opened ? 'Open again' : t.button || 'Open', t.url, opened ? 'btn' : 'btn big', () => setTimeout(() => { opened = true; show(S); })), el('p', { class: 'small site', textContent: site(t.url) }));
+
+  if (t.kind === 'choice') {
+    if (t.links?.length) {
+      const row = el('div', { class: 'row' }, ...t.links.map(l => out(l.label, l.url, 'btn'))); row.style.setProperty('--n', Math.min(t.links.length, 2));
+      add(el('p', { class: 'small', textContent: t.look || '1. Look first' }), row,
+        el('p', { class: 'small site', textContent: new Set(t.links.map(l => site(l.url))).size === 1 ? site(t.links[0].url) : t.links.map(l => `${l.label}: ${site(l.url)}`).join(', ') }));
+    }
+    if (t.note) add(field('note', t.note));
+    if (t.links?.length) add(el('p', { class: 'small', textContent: '2. Choose' }));
+    const row = el('div', { class: 'row' + (t.answers.some(a => a.length > 12) ? ' long' : t.answers.length === 4 ? ' four' : '') }, ...t.answers.map(a => press(a, 'btn big', () => act('answer', { answer: a, text: typed('note') }))));
+    row.style.setProperty('--n', t.answers.length);
+    add(row);
+  }
+
+  if (t.kind === 'say') {
+    const i = Math.min(S.step, t.steps.length), s = t.steps[i];
+    if (s) {
+      const last = i === t.steps.length - 1 && !t.ask;
+      add(s.title && el('p', { class: 'steps', textContent: s.title }),
+        el('div', { class: 'lines' }, ...s.lines.map(x => el('p', { class: s.copy || /^["“]/.test(x) ? 'say' : 'do', textContent: x }))),
+        s.copy && press('Copy', 'btn', e => copy(e.currentTarget, s.copy)),
+        s.right && el('p', { class: 'small', textContent: s.right }), s.hint && el('p', { class: 'small', textContent: s.hint }),
+        press(s.next || (last ? 'Done, next task' : 'Next'), 'btn big', () => last ? act('answer') : act('step', { step: i + 1 })));
+    } else {
+      const save = () => act('answer', { text: typed('ask') });
+      add(el('p', { class: 'steps', textContent: 'What happened?' }), field('ask', t.ask || 'What happened?', save), press('Save, next task', 'btn big', save));
+    }
+    if (i > 0) add(press('Back', 'link back', () => act('step', { step: i - 1 }, true)));
+  }
+
+  if (t.kind === 'run') {
+    const again = label => S.can === 'yes' && press(label, 'link back', start), said = r?.lines?.length ? el('details', {}, el('summary', { textContent: 'show what it said' }), el('pre', { textContent: r.lines.join('\n') })) : null;
+    if (running) add(el('p', { class: 'result', textContent: 'Running…' }), el('div', { class: 'bar' }, el('i')), el('p', { class: 'small', textContent: 'You can wait here, or press Later. It goes on by itself.' }));
+    else if (r?.status === 'worked') add(el('p', { class: 'result good', textContent: 'It worked' }), press('Done, next task', 'btn big', () => act('done')), said, again('Run it again'));
+    else if (r?.status === 'failed') add(el('p', { class: 'result', textContent: "It didn't work. Nothing for you to do, your agent will see it." }),
+      r.why === 'late' && el('p', { class: 'small', textContent: 'It took too long, so it was stopped.' }), press('OK, next task', 'btn big', () => act('failed')), said, again('Try again'));
+    else if (r?.status === 'unknown') add(el('p', { class: 'result', textContent: 'Not known if it worked. Ask your agent first.' }), press('OK, next task', 'btn big', () => act('failed')));
+    else if (byHand) add(el('p', { class: 'small', textContent: S.can === 'new' ? 'You have not allowed this command yet, so there is no run button. Copy it only if you know what it does.' : 'The run button is off. Copy the command only if you know what it does.' }),
+      press(opened ? 'Copy again' : 'Copy the command', opened ? 'btn' : 'btn big', async () => { try { await navigator.clipboard.writeText(t.command); opened = true; } catch { trouble = 'Select the command and copy it.'; } show(S); }));
+    else add(press(t.button || 'Run it', 'btn big', start, { disabled: S.busy }), S.busy && el('p', { class: 'small', textContent: 'Another one is still running. This button wakes up when it is finished.' }));
+    if (!r) add(t.what && el('p', { class: 'small', textContent: t.what }), el('pre', { textContent: t.command }));
+  }
+
+  const after = el('div', { class: 'after' });
+  if (hard) {
+    const go = () => act('hard', { text: typed('hard'), note: t.kind === 'say' ? typed('ask') : typed('note') });
+    const row = el('div', { class: 'row' }, press('Give it to the agent', 'btn lead', go), press('Back', 'btn', () => { hard = false; show(S); })); row.style.setProperty('--n', 2);
+    after.append(el('div', { class: 'work' }, field('hard', 'What is hard? You can leave it empty.', go), row)); after.firstChild.style.marginTop = 0;
+  } else {                                                             // "Done" only where the work happens somewhere else; the other cards end by their own big button
+    const row = el('div', { class: 'row' }, (t.kind === 'link' || byHand) && press('Done', opened ? 'btn lead' : 'btn', () => act('done')), press('Later', 'btn', () => act('later')),
+      press('Too hard', 'btn', async () => { hard = true; await show(S); $('f-hard')?.focus(); }, { disabled: running }));
+    row.style.setProperty('--n', t.kind === 'link' || byHand ? 3 : 2); after.append(row);
+  }
+  return [el('h1', { tabIndex: -1, textContent: t.title }), t.text && el('p', { class: 'text', textContent: t.text }), work, after,
+    trouble && el('p', { class: 'text', role: 'alert', textContent: trouble })].filter(Boolean);
+}
+
+async function show(next, back = false, moved = false, force = false) {
+  S = next;
+  const t = S.task, id = t?.id ?? null, key = JSON.stringify([id, t?.v, S.step, S.run, S.can, S.busy, hard, opened, trouble]);
+  $('all').hidden = !t;
+  const said = { done: 'Done.', later: 'Moved to the end.', hard: 'Your agent will see it.', failed: 'Your agent will see it.', answer: S.undo?.text ? 'Saved: ' + S.undo.text : 'Saved.' };
+  $('undo').hidden = !S.undo; if ($('saved').textContent !== (S.undo ? said[S.undo.action] : '')) $('saved').textContent = S.undo ? said[S.undo.action] : '';
+  if (key === shown && !moved && !force) return;
+  const first = shown === null, slide = !first && (id !== shownId || moved), way = back ? -1 : 1, active = document.activeElement?.id, open = !slide && [...card.querySelectorAll('details')].map(d => d.open);
+  if (slide && id !== shownId) { hard = false; opened = false; }
+  shown = JSON.stringify([id, t?.v, S.step, S.run, S.can, S.busy, hard, opened, trouble]); shownId = id; calmUntil = Infinity;
+  const move = slide && !calm.matches && !document.hidden;
+  if (move) await Promise.race([wait(400), card.animate({ opacity: [1, 0], transform: ['none', `translateX(${-48 * way}px)`] }, { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished]);
+  card.replaceChildren(...build());
+  for (const a of card.getAnimations()) a.cancel();
+  if (slide) { scrollTo(0, 0); card.querySelector('h1').focus({ preventScroll: true }); if (move) card.animate({ opacity: [0, 1], transform: [`translateX(${48 * way}px)`, 'none'] }, { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)' }); }
+  else { if (active?.startsWith('f-')) $(active)?.focus(); card.querySelectorAll('details').forEach((d, i) => { d.open = !!open[i]; }); }
+  calmUntil = performance.now() + (first ? 0 : 450);
+}
+
+async function start() {                                               // sends the task's id, never a command
+  if (busy) return; busy = true; trouble = '';
+  const t = S.task, seen = S.run?.n || 0, began = performance.now();
+  try {
+    await show({ ...S, run: { n: seen + 1, status: 'running' } });
+    let s = await call('/api/run', { id: t.id, v: t.v, seen });
+    const left = 900 - (performance.now() - began); if (left > 0) { await wait(left); s = await call('/api/state'); }
+    await show(s);
+  } catch (e) {
+    if (e.status === 403 && e.message === 'not allowed') { trouble = 'This command is not allowed. Press Later.'; try { await show(await call('/api/state'), false, false, true); } catch {} }
+    else if (e.status) await failed(e);
+    else { trouble = 'No answer from the page helper yet. Wait a little.'; await show({ ...S, run: seen ? S.run : null }, false, false, true); }
+  }
+  busy = false;
+}
+async function copy(b, text) {
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text and copy it'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}
+
+$('undo').onclick = () => { if (S?.undo && performance.now() > calmUntil) act('undo', { seq: S.undo.seq }, true); };
+$('all').onclick = () => {
+  if (busy || !S?.task) return;
+  $('list').replaceChildren(...S.list.map(x => el('button', { type: 'button', textContent: x.title, onclick: () => { $('list').close(); if (x.id !== S.task?.id) act('pick', { id: x.id }); } })),
+    el('button', { type: 'button', class: 'close', textContent: 'Close', onclick: () => $('list').close() }));
+  $('list').showModal();
+};
+$('list').onclick = e => { if (e.target === $('list')) $('list').close(); };
+
+async function look() {
+  if (busy) return;
+  try { const s = await call('/api/state'); lost = 0; if (!busy) { if (trouble.startsWith('No ')) trouble = ''; await show(s); } }
+  catch { if (++lost === 4 && S && !busy) { trouble = 'No connection to the page helper. Is it still running in the terminal?'; await show(S, false, false, true); } }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+(async () => { for (;;) { await look(); await wait(S?.run?.status === 'running' ? 700 : 1500); } })();
+</script>
+</body>
+</html>

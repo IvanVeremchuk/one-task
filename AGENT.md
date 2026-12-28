@@ -1,0 +1,15 @@
+## What waits on the person: one-task
+- Everything the person has to do or decide goes into `one-task/my-tasks/tasks.json` (a list of cards), not into the chat. They see one card at a time, first card first.
+- One card = one thing. Title up to 120 letters, `text` at most two short lines, plain words. Keep the list short, about 8 cards.
+- New thing = new `id`. A finished id never comes back. Take finished cards out of the file.
+- Link: `{ "id": "read-plan", "kind": "link", "title": "Read the plan", "button": "Open", "url": "https://..." }` (http or https only).
+- Choice: `{ "id": "logo", "kind": "choice", "title": "Which logo?", "links": [{ "label": "See A", "url": "https://..." }], "answers": ["A", "B"], "note": "Notes, if you want" }` (2 to 4 answers; `links` and `note` can be left out).
+- Say or copy, step by step: `{ "id": "call", "kind": "say", "title": "Call the shop", "steps": [{ "title": "Step 1", "lines": ["Say:", "\"Hello\""], "hint": "...", "copy": "text to copy", "next": "Done, next step" }], "ask": "What did they say?" }`.
+- Command: `{ "id": "backup", "kind": "run", "title": "Make a backup", "what": "What it does, in plain words", "button": "Back up", "command": "cd ~/my-project && npm run backup" }`. One line; it starts in the home folder, so use full paths. Without the run button the person gets the command to copy.
+- Never edit `allowed.json` or `settings.json`. If a command should get a run button, tell the person the exact line; they add it themselves.
+- Never press buttons on the page, never write into `answers.jsonl` or `state.json`.
+- Start the page once first (`node one-task/server.mjs`), it makes the folder. After every change: `node one-task/server.mjs --check`. The page takes changes within seconds, no restart.
+- Read `one-task/my-tasks/answers.jsonl` when you start and before you ask anything again. One line per press: `time`, `id`, `kind`, `text`, sometimes `note`, `code`, `lines`.
+- Kinds: `answer`, `done`, `later` (comes back by itself), `hard` (make it easier, or do it yourself; new id), `run` (`code` 0 = it worked), `failed` (the run did not work, your turn), `run-refused`, `undo`.
+- Read to the end of the file: an `undo` takes back the last press on that id. Look for one before you act on an answer.
+- No passwords, keys or private numbers in a card or a command: these are plain text files.

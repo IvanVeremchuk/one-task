@@ -1,0 +1,12 @@
+# private: your cards, your answers, your settings
+/my-tasks/
+/settings.json
+/tasks.json
+/tasks.last-good.json
+/answers.jsonl
+/allowed.json
+/state*.json
+/.one-task
+*.tmp
+node_modules/
+.DS_Store
